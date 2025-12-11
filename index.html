@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transferencia Bancaria Exitosa - Banco Postal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #007bff;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .transaction-info {
+            text-align: left;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .transaction-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .transaction-info strong {
+            display: inline-block;
+            width: 150px;
+            color: #555;
+        }
+
+        /* Progress Bar Styling */
+        .progress-bar-container {
+            margin: 30px 0;
+            height: 40px;
+            background-color: #e9ecef;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0;
+            background-color: #28a745; /* Green color */
+            border-radius: 20px;
+            transition: width 10s ease-in-out; /* Slow animation over 10 seconds */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            white-space: nowrap;
+        }
+
+        /* Final Message Blinking Animation */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        #final-message {
+            color: #dc3545; /* Red color */
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 1.1em;
+            display: none; /* Hidden initially */
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Bank Logos and Semicircle Animation */
+        .bank-logos {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .bank-logos img {
+            width: 120px;
+            height: auto;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .bank-logos div {
+            text-align: center;
+        }
+
+        .bank-logos p {
+            margin-top: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Semicircle Animation */
+        .semicircle-animation {
+            position: absolute;
+            top: -30px; /* Position above the images */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 100px;
+            border-radius: 100px 100px 0 0;
+            border: 3px dashed #007bff;
+            border-bottom: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        .semicircle-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 5px,
+                #007bff 5px,
+                #007bff 10px
+            );
+            animation: move-dots 2s linear infinite;
+        }
+
+        @keyframes move-dots {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .semicircle-animation span {
+            position: relative;
+            z-index: 20;
+            background-color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Transferencia Bancaria Exitosa</h1>
+
+        <div class="bank-logos">
+            <div class="semicircle-animation">
+                <span>100%</span>
+            </div>
+            <div>
+                <img src="./images/postal_bank_logo.png" alt="Logo Banco Postal">
+                <p>Banco Postal</p>
+            </div>
+            <div>
+                <img src="./images/ing_bank_logo.png" alt="Logo ING BANK">
+                <p>ING BANK</p>
+            </div>
+        </div>
+
+        <div class="transaction-info">
+            <p><strong>Estado:</strong> <span id="status-text">En proceso...</span></p>
+            <p><strong>Monto:</strong> 10.000€</p>
+            <p><strong>Destinatario:</strong> Juan Carlos Cayalo Ferreira</p>
+            <p><strong>Banco Destino:</strong> ING BANK</p>
+            <p><strong>IBAN Destino:</strong> ES4214650100961748488534</p>
+            <p><strong>Fecha:</strong> 11 de Diciembre de 2025</p>
+        </div>
+
+        <div class="progress-bar-container">
+            <div id="progress-bar">0% - Validando...</div>
+        </div>
+
+        <p id="final-message">
+            Por favor, firme el contrato final de transacción para poder estar en posesión de su préstamo y ampliar también su cuenta.
+        </p>
+    </div>
+
+    <script>
+        const progressBar = document.getElementById('progress-bar');
+        const finalMessage = document.getElementById('final-message');
+        const statusText = document.getElementById('status-text');
+        let progress = 0;
+        const duration = 10000; // 10 seconds
+        const interval = 50; // Update every 50ms
+        const steps = duration / interval;
+        const increment = 100 / steps;
+
+        function animateProgressBar() {
+            const timer = setInterval(() => {
+                progress += increment;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(timer);
+                    progressBar.style.width = '100%';
+                    progressBar.innerHTML = '&#10003; Validado'; // Checkmark + Validado
+                    statusText.textContent = 'Completado';
+                    finalMessage.style.display = 'block'; // Show blinking message
+                } else {
+                    const currentWidth = Math.min(progress, 99.9).toFixed(0);
+                    progressBar.style.width = currentWidth + '%';
+                    progressBar.innerHTML = currentWidth + '% - Validando...';
+                }
+            }, interval);
+        }
+
+        // Start the animation when the page loads
+        window.onload = animateProgressBar;
+    </script>
+
+</body>
+</html>
